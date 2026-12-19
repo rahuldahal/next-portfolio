@@ -1,6 +1,6 @@
 {
-  "name": "rdaahal",
-  "short_name": "rdaahal",
+  "name": "Rahul Dahal",
+  "short_name": "Rahul Dahal",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
@@ -15,7 +15,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff",
+  "theme_color": "#111214",
+  "background_color": "#111214",
   "display": "standalone"
 }

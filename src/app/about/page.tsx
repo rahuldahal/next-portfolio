@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { profile, writing, packages, people, notes, links } from "@/content";
+import { profile } from "@/content";
 import { SectionHeader } from "@/components/primitives";
 import { SocialIcon } from "@/components/SocialIcon";
 
@@ -13,20 +13,16 @@ export const metadata: Metadata = {
 export default function About() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-      <SectionHeader index="about" title="About this place" />
+      <SectionHeader index="about" title="About me" />
 
       <section className="mt-2 space-y-5 text-lg leading-relaxed">
-        <p>
-          I am <strong className="text-foreground">{profile.name}</strong>, a software engineer
-          working primarily in JavaScript and TypeScript on the seams where applications meet
-          infrastructure: pooling, observability, deploys, the boring middle.
-        </p>
+        <p>I’m Rahul Dahal, a software engineer based in Nepal.</p>
         <p>{profile.bio}</p>
-        <p>
-          This site is not a portfolio and not a resume. It&apos;s the reading list, the
-          writing, and the small notes that make up how I actually think about the
-          work, all kept in one place so I can find them, and so anyone curious can too.
-        </p>
+        <p>I use NestJS for APIs, PostgreSQL and MongoDB for storage, and Redis. I also work on deployment pipelines with Docker and GitHub Actions.</p>
+        <h2 className="pt-5 text-2xl">Selected projects</h2>
+        <p><a className="text-accent hover:underline" href="https://github.com/rahuldahal/syncode">Syncode ↗</a> is a collaborative browser editor. I worked on the invitation flow that connects two editors and handles disconnects during a pairing session.</p>
+        <p><a className="text-accent hover:underline" href="https://github.com/ennoia-labs/noteit">Noteit ↗</a> helps students find course material. I worked on the query that retrieves notes for a semester and credits each contributor.</p>
+        <p>I write about the decisions behind those systems, from where to group a query result to how much state a server should keep in memory.</p>
       </section>
 
       <section className="mt-12">
@@ -46,24 +42,6 @@ export default function About() {
         </ul>
       </section>
 
-      <section className="mt-12">
-        <div className="font-mono text-[11px] uppercase tracking-widest text-subtle">Inventory</div>
-        <dl className="mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-4">
-          {([
-            ["Essays", writing.length],
-            ["Packages", packages.length],
-            ["People", people.length],
-            ["Notes", notes.length],
-            ["Links", links.length],
-            ["Tags", new Set([...writing.flatMap((w) => w.tags), ...packages.flatMap((p) => p.tags), ...notes.flatMap((n) => n.tags)]).size],
-          ] as const).map(([k, v]) => (
-            <div key={k} className="bg-background p-4">
-              <div className="font-mono text-3xl text-foreground">{v}</div>
-              <div className="mt-1 font-mono text-[11px] uppercase tracking-widest text-subtle">{k}</div>
-            </div>
-          ))}
-        </dl>
-      </section>
     </div>
   );
 }

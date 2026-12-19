@@ -1,28 +1,11 @@
 import type { Metadata } from "next";
-import { Poppins, Roboto, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ThemeProvider } from "@/lib/theme-context";
 
-const poppins = Poppins({
-  variable: "--font-poppins",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const roboto = Roboto({
-  variable: "--font-roboto",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
+  metadataBase: new URL("https://rahuldahal.com.np"),
   title: {
     default: "Rahul Dahal · Software engineer",
     template: "%s · Rahul Dahal",
@@ -67,8 +50,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${poppins.variable} ${roboto.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
-      <body className="grain min-h-screen">
+    <html lang="en" suppressHydrationWarning>
+      <body className="min-h-screen">
         <ThemeProvider>
           <a
             href="#main"

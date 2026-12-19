@@ -15,8 +15,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const stored = localStorage.getItem("theme") as Theme | null;
     if (stored === "light") {
-      setTheme("light");
+      const frame = requestAnimationFrame(() => setTheme("light"));
       document.documentElement.classList.add("light");
+      return () => cancelAnimationFrame(frame);
     }
   }, []);
 

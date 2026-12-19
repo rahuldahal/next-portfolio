@@ -1,6 +1,6 @@
 import { writing, notes, profile } from "@/content";
 
-const BASE_URL = "";
+const BASE_URL = "https://rahuldahal.com.np";
 
 function esc(s: string) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

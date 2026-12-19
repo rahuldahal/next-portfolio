@@ -1,6 +1,6 @@
 import { writing, packages, people, notes } from "@/content";
 
-const BASE_URL = "";
+const BASE_URL = "https://rahuldahal.com.np";
 
 export async function GET() {
   const paths: string[] = [

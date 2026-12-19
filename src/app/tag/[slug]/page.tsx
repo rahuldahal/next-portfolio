@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { allTags, writing, packages, notes } from "@/content";
-import { SectionHeader, Tag, FormatDate } from "@/components/primitives";
+import { SectionHeader, FormatDate } from "@/components/primitives";
 
 type Props = { params: Promise<{ slug: string }> };
 

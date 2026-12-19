@@ -1,39 +1,20 @@
+import Link from "next/link";
 import { profile } from "@/content";
-import { SocialIcon } from "./SocialIcon";
 
 export function SiteFooter() {
   return (
-<footer className="mt-24 border-t border-border/60">
-  <div className="mx-auto flex max-w-6xl flex-col justify-between gap-8 px-4 py-12 text-sm sm:px-6 md:flex-row md:items-start">
-    <div>
-      <div className="font-serif text-lg font-semibold">{profile.name}</div>
-      <p className="mt-2 text-muted-foreground">{profile.role}</p>
-      <p className="mt-1 font-mono text-xs text-subtle">{profile.location}</p>
-    </div>
-
-    <div>
-      <div className="font-mono text-[11px] uppercase tracking-widest text-subtle">
-        Elsewhere
+    <footer className="mx-auto mt-16 max-w-5xl px-5 sm:px-8">
+      <div className="flex flex-wrap justify-between gap-5 border-t border-border py-8 text-sm text-muted-foreground">
+        <a href="mailto:hi@rahuldahal.com.np" className="hover:text-accent">hi@rahuldahal.com.np</a>
+        <nav aria-label="More" className="flex flex-wrap gap-5">
+          {["Packages", "People", "Links"].map(label => (
+            <Link key={label} href={`/${label.toLowerCase()}`} className="hover:text-accent">{label}</Link>
+          ))}
+          {profile.socials.filter(s => ["X", "RSS"].includes(s.label)).map(s => (
+            <a key={s.label} href={s.href} className="hover:text-accent">{s.label}</a>
+          ))}
+        </nav>
       </div>
-
-      <ul className="mt-3 space-y-2">
-        {profile.socials.map((s) => (
-          <li key={s.label}>
-            <a
-              href={s.href}
-              className="group inline-flex items-center gap-2 text-muted-foreground hover:text-foreground"
-              target={s.href.startsWith("http") ? "_blank" : undefined}
-              rel={s.href.startsWith("http") ? "noreferrer" : undefined}
-            >
-              <SocialIcon label={s.label} />
-              <span className="underline-grow">{s.label}</span>
-              <span className="font-mono text-xs text-subtle">{s.handle}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </div>
-</footer>
+    </footer>
   );
 }

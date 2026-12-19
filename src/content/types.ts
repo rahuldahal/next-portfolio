@@ -8,8 +8,6 @@ export interface Profile {
   role: string;
   location: string;
   socials: { label: string; href: string; handle: string }[];
-  now: string[]; // current interests
-  nowUpdated: string;
   bio: string;
 }
 

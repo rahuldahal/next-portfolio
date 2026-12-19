@@ -5,7 +5,7 @@ import { SectionHeader, Tag, FormatDate } from "@/components/primitives";
 
 export const metadata: Metadata = {
   title: "Writing",
-  description: "Long-form essays on scalability, JavaScript, and the boring middle of software.",
+  description: "Engineering articles on backend systems, databases, and infrastructure.",
   openGraph: { title: "Writing · Rahul Dahal", url: "/writing" },
   alternates: { canonical: "/writing" },
 };
@@ -14,9 +14,9 @@ export default function WritingIndex() {
   const items = recentWriting();
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-      <SectionHeader index="writing" title="Long-form" />
+      <SectionHeader index="writing" title="Engineering articles" />
       <p className="-mt-2 mb-10 text-sm text-muted-foreground">
-        Essays on scalability, JavaScript, and the operational seams of running software in production.
+        Project retrospectives and practical notes on building and operating software.
       </p>
       <ul className="divide-y divide-border">
         {items.map((w) => (
