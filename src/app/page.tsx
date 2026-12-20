@@ -2,12 +2,13 @@ import Link from "next/link";
 import { profile, recentWriting } from "@/content";
 import { FormatDate } from "@/components/primitives";
 import { SocialIcon } from "@/components/SocialIcon";
-import { Range } from "@/components/Range";
+import Image from "next/image";
+import portrait from "../../public/rahul.png";
 
 export default function Home() {
   return (
     <div className="mx-auto max-w-5xl px-5 sm:px-8">
-      <section className="grid items-center gap-6 border-b border-border py-12 md:grid-cols-[1.15fr_1fr] md:py-20">
+      <section className="grid items-center gap-8 border-b border-border py-10 md:grid-cols-[1.15fr_1fr] md:py-14">
         <div>
           <p className="font-mono text-xs uppercase tracking-widest text-accent">Software engineer · Nepal</p>
           <h1 className="mt-4 text-5xl tracking-[-.055em] sm:text-7xl">{profile.name}</h1>
@@ -20,7 +21,13 @@ export default function Home() {
             ))}
           </div>
         </div>
-        <div className="mx-auto w-full max-w-xs md:max-w-none"><Range /></div>
+        <Image
+          src={portrait}
+          alt="Illustrated portrait of Rahul Dahal"
+          sizes="(min-width: 768px) 304px, 208px"
+          className="mx-auto h-auto w-52 md:w-76"
+          loading="eager"
+        />
       </section>
       <section className="pt-11">
         <div className="mb-3 flex items-center justify-between">
