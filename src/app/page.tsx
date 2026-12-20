@@ -10,11 +10,11 @@ export default function Home() {
     <div className="mx-auto max-w-5xl px-5 sm:px-8">
       <section className="grid items-center gap-8 border-b border-border py-10 md:grid-cols-[1.15fr_1fr] md:py-14">
         <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-accent">Software engineer · Nepal</p>
+          <p className="font-mono text-xs uppercase tracking-widest text-accent">{profile.role} · {profile.location}</p>
           <h1 className="mt-4 text-5xl tracking-[-.055em] sm:text-7xl">{profile.name}</h1>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted-foreground">{profile.bio}</p>
           <div className="mt-7 flex flex-wrap gap-6 text-sm">
-            {profile.socials.filter(s => ["GitHub","LinkedIn","Email"].includes(s.label)).map(s => (
+            {profile.socials.filter(s => ["GitHub", "LinkedIn", "Instagram", "Email"].includes(s.label)).map(s => (
               <a key={s.label} href={s.href} className="flex items-center gap-2 hover:text-accent">
                 <SocialIcon label={s.label} size={17} />{s.label}
               </a>

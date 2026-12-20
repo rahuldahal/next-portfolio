@@ -2,9 +2,9 @@ import type { Profile } from './types';
 
 export const profile: Profile = {
   name: 'Rahul Dahal',
-  role: 'Software engineer',
-  location: 'Nepal',
-  bio: 'I build backend services with Node.js and TypeScript. I work on real-time collaboration, database performance, and cloud infrastructure.',
+  role: 'Principal Software Engineer',
+  location: 'Kathmandu, Nepal',
+  bio: 'At Yukta Applications, I help teams design and scale ERP software. I work with clients on requirements and with engineers on backend architecture, performance, and DevOps.',
   socials: [
     {
       label: 'GitHub',
@@ -16,6 +16,11 @@ export const profile: Profile = {
       label: 'LinkedIn',
       href: 'https://linkedin.com/in/rahuldahal',
       handle: 'rahuldahal',
+    },
+    {
+      label: 'Instagram',
+      href: 'https://www.instagram.com/rdaahal/',
+      handle: '@rdaahal',
     },
     {
       label: 'Email',

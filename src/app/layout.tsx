@@ -7,11 +7,11 @@ import { ThemeProvider } from "@/lib/theme-context";
 export const metadata: Metadata = {
   metadataBase: new URL("https://rahuldahal.com.np"),
   title: {
-    default: "Rahul Dahal · Software engineer",
+    default: "Rahul Dahal · Principal Software Engineer",
     template: "%s · Rahul Dahal",
   },
   description:
-    "Rahul Dahal · software engineer working on JavaScript, scalability, and DevOps. Writing, notes, and the tools I keep coming back to.",
+    "Rahul Dahal is a Principal Software Engineer at Yukta Applications in Kathmandu. He writes about backend architecture, scalability, and DevOps.",
   authors: [{ name: "Rahul Dahal" }],
   icons: {
     icon: [
@@ -24,13 +24,13 @@ export const metadata: Metadata = {
   openGraph: {
     siteName: "Rahul Dahal",
     type: "website",
-    title: "Rahul Dahal · Software engineer",
+    title: "Rahul Dahal · Principal Software Engineer",
     description:
       "Writing, notes, and tools from a software engineer working on JavaScript, scalability, and DevOps.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rahul Dahal · Software engineer",
+    title: "Rahul Dahal · Principal Software Engineer",
     description:
       "Writing, notes, and tools from a software engineer working on JavaScript, scalability, and DevOps.",
   },

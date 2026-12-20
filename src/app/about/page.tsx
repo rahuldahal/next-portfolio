@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { profile } from "@/content";
 import { SectionHeader } from "@/components/primitives";
 import { SocialIcon } from "@/components/SocialIcon";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "About Rahul Dahal, the site, and how it is built.",
+  description: "Rahul Dahal’s engineering work at Yukta Applications, teaching at CS50x Nepal, and independent projects.",
   openGraph: { title: "About · Rahul Dahal", url: "/about" },
   alternates: { canonical: "/about" },
 };
@@ -16,13 +17,54 @@ export default function About() {
       <SectionHeader index="about" title="About me" />
 
       <section className="mt-2 space-y-5 text-lg leading-relaxed">
-        <p>I’m Rahul Dahal, a software engineer based in Nepal.</p>
-        <p>{profile.bio}</p>
-        <p>I use NestJS for APIs, PostgreSQL and MongoDB for storage, and Redis. I also work on deployment pipelines with Docker and GitHub Actions.</p>
+        <p>
+          I’m Rahul Dahal, a {profile.role} based in {profile.location}.
+          I’ve been working with JavaScript since 2018, across browsers, backend services, and cloud infrastructure.
+        </p>
+
+        <h2 className="pt-5 text-2xl">Yukta Applications</h2>
+        <p>
+          I joined Yukta in April 2024 as a Senior Software Engineer and became
+          Principal Software Engineer in February 2025. We build ERP software
+          that businesses use to manage their day-to-day operations.
+        </p>
+        <p>
+          I meet with clients to understand how their teams work. Then I help
+          engineers across projects decide how to model those workflows, where
+          services should share data, and how to test changes before release.
+          I also mentor junior engineers and help teams set standards for code reviews.
+        </p>
+        <p>
+          My hands-on work spans Node.js, TypeScript, PostgreSQL, and AWS.
+          I focus on making applications faster and keeping infrastructure
+          costs down as usage grows.
+        </p>
+        <p className="text-base text-muted-foreground">
+          Previously, I worked on ERP features at Leapfrog Technology as an
+          Associate Software Engineer (2021–2022) and built JavaScript
+          applications at Smartforce (2020–2021).
+        </p>
+
+        <h2 className="pt-5 text-2xl">Teaching and community</h2>
+        <p>
+          I completed Harvard’s CS50x through edX in 2023. In February and
+          March 2024, I returned to the material as an instructor for the
+          first season of CS50x Nepal. I taught web development, designed
+          assignments, and helped students debug their projects one-on-one.
+        </p>
+        <p>
+          I also took part in the AWS and generative AI bootcamp at Kantipur
+          Engineering College. For developers getting started with web systems,
+          I’ve written about{" "}
+          <a className="text-accent hover:underline" href="https://www.linkedin.com/pulse/diving-deeper-http-10-11-protocols-rahul-dahal-vljxf/">HTTP 1.0 and 1.1</a>{" "}
+          and <a className="text-accent hover:underline" href="https://www.linkedin.com/feed/update/urn:li:activity:7200100258985512962/">how SaaS works</a>.
+        </p>
         <h2 className="pt-5 text-2xl">Selected projects</h2>
         <p><a className="text-accent hover:underline" href="https://github.com/rahuldahal/syncode">Syncode ↗</a> is a collaborative browser editor. I worked on the invitation flow that connects two editors and handles disconnects during a pairing session.</p>
         <p><a className="text-accent hover:underline" href="https://github.com/ennoia-labs/noteit">Noteit ↗</a> helps students find course material. I worked on the query that retrieves notes for a semester and credits each contributor.</p>
-        <p>I write about the decisions behind those systems, from where to group a query result to how much state a server should keep in memory.</p>
+        <p className="text-base">
+          <Link href="/writing" className="text-accent hover:underline">Read my engineering articles →</Link>
+        </p>
       </section>
 
       <section className="mt-12">
