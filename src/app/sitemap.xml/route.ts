@@ -5,6 +5,7 @@ const BASE_URL = "https://rahuldahal.com.np";
 export async function GET() {
   const paths: string[] = [
     "/",
+    "/work",
     "/writing",
     "/packages",
     "/people",

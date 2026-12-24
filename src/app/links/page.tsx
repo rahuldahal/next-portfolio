@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { recentLinks } from "@/content";
 import { SectionHeader, Tag, FormatDate } from "@/components/primitives";
+import { RowBrace } from "@/components/RowBrace";
 
 export const metadata: Metadata = {
   title: "Links",
@@ -14,13 +15,14 @@ export default function LinksIndex() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
       <SectionHeader index="links" title="A linkroll" />
-      <p className="-mt-2 mb-10 max-w-xl text-sm text-muted-foreground">
+      <p className="-mt-2 mb-6 max-w-xl text-sm text-muted-foreground">
         The internet I save. Mostly essays, occasionally a tool, never a tweet.
       </p>
       <ul className="divide-y divide-border">
         {items.map((l) => (
-          <li key={l.url} className="py-4">
-            <a href={l.url} target="_blank" rel="noreferrer" className="group block">
+          <li key={l.url}>
+            <a href={l.url} target="_blank" rel="noreferrer" className="group relative block py-4">
+              <RowBrace />
               <div className="flex items-baseline justify-between gap-3">
                 <h2 className="font-serif text-xl underline-grow">{l.title}</h2>
                 <span className="flex items-center gap-2 font-mono text-[10px] text-subtle">

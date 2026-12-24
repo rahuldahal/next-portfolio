@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { profile } from "@/content";
+import { products, profile, yukta } from "@/content";
 import { SectionHeader } from "@/components/primitives";
 import { SocialIcon } from "@/components/SocialIcon";
 
@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
+const [yedu, yafe] = products;
+
 export default function About() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
@@ -18,26 +20,25 @@ export default function About() {
 
       <section className="mt-2 space-y-5 text-lg leading-relaxed">
         <p>
-          I’m Rahul Dahal, a {profile.role} based in {profile.location}.
+          I’m Rahul Dahal, co-founder and CTO of{" "}
+          <a className="text-accent hover:underline" href={yukta.href}>{yukta.name}</a>, based in {profile.location}.
           I’ve been working with JavaScript since 2018, across browsers, backend services, and cloud infrastructure.
         </p>
 
         <h2 className="pt-5 text-2xl">Yukta Applications</h2>
         <p>
           I joined Yukta in April 2024 as a Senior Software Engineer and became
-          Principal Software Engineer in February 2025. We build ERP software
-          that businesses use to manage their day-to-day operations.
+          Principal Software Engineer in February 2025. As co-founder and CTO,
+          I now set the technical direction and look after our infrastructure.
         </p>
         <p>
-          I meet with clients to understand how their teams work. Then I help
-          engineers across projects decide how to model those workflows, where
-          services should share data, and how to test changes before release.
-          I also mentor junior engineers and help teams set standards for code reviews.
+          We build <a className="text-accent hover:underline" href={yedu.href}>YEDU ↗</a> for
+          schools and colleges, and <a className="text-accent hover:underline" href={yafe.href}>YAFE ↗</a>{" "}
+          for cafés and restaurants. My work goes from client meetings to
+          backend architecture, cloud infrastructure, and mentoring engineers.
         </p>
         <p>
-          My hands-on work spans Node.js, TypeScript, PostgreSQL, and AWS.
-          I focus on making applications faster and keeping infrastructure
-          costs down as usage grows.
+          <Link href="/work" className="text-accent hover:underline">What we build and what I do there →</Link>
         </p>
         <p className="text-base text-muted-foreground">
           Previously, I worked on ERP features at Leapfrog Technology as an

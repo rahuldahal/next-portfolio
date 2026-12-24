@@ -1,12 +1,15 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 
 type Theme = "dark" | "light";
+type Point = { x: number; y: number };
 
 const ThemeContext = createContext<{
   theme: Theme;
-  toggle: () => void;
+  /** Switches theme, revealing the new one from `origin` where the browser supports it. */
+  toggle: (origin?: Point) => void;
 }>({ theme: "dark", toggle: () => {} });
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -21,11 +24,26 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const toggle = () => {
+  const toggle = (origin?: Point) => {
     const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    document.documentElement.classList.toggle("light");
-    localStorage.setItem("theme", next);
+    const root = document.documentElement;
+    const apply = () => {
+      flushSync(() => setTheme(next));
+      root.classList.toggle("light", next === "light");
+      localStorage.setItem("theme", next);
+    };
+
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still || !document.startViewTransition) {
+      apply();
+      return;
+    }
+
+    root.style.setProperty("--reveal-x", `${origin?.x ?? innerWidth / 2}px`);
+    root.style.setProperty("--reveal-y", `${origin?.y ?? 0}px`);
+    root.classList.add("theme-reveal");
+    const done = () => root.classList.remove("theme-reveal");
+    document.startViewTransition(apply).finished.then(done, done);
   };
 
   return (

@@ -2,6 +2,27 @@ import type { Note } from "./types";
 
 export const notes: Note[] = [
   {
+    slug: "acknowledge-the-press",
+    date: "2026-12-24",
+    title: "Acknowledge the press",
+    body: "A button that does nothing for 300 milliseconds gets pressed twice. Show that the press landed before the request starts. Then make the request safe to send twice, because someone will do it anyway.",
+    tags: ["craft", "api"],
+  },
+  {
+    slug: "quarter-hour-offsets",
+    date: "2026-12-24",
+    title: "Quarter-hour offsets",
+    body: "Nepal is 5 hours and 45 minutes ahead of UTC. If your time zone picker steps in half hours, the whole country is missing. I like it as a test case because code that assumes whole hours fails where you can see it.",
+    tags: ["testing"],
+  },
+  {
+    slug: "a-default-is-a-decision",
+    date: "2026-12-24",
+    title: "A default is a decision",
+    body: "In an old project, every leave request started with 15 days remaining. That number was a policy, written down only as an argument to a validation function. When a default carries a business rule, give the rule a name.",
+    tags: ["erp", "craft"],
+  },
+  {
     slug: "indices-are-not-free",
     date: "2026-06-15",
     title: "Indices are not free",

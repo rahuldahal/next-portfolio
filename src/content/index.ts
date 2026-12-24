@@ -4,9 +4,10 @@ import { people } from './people';
 import { notes } from './notes';
 import { links } from './links';
 import { profile } from './profile';
+import { milestones, products, yukta } from './yukta';
 import type { EntityType } from './types';
 
-export { writing, packages, people, notes, links, profile };
+export { writing, packages, people, notes, links, profile, yukta, products, milestones };
 export type {
   Writing,
   Package,
@@ -15,6 +16,7 @@ export type {
   Link,
   Profile,
   Block,
+  FigureName,
   EntityType,
 } from './types';
 

@@ -3,6 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getWriting, getPackage, getPerson, backlinksTo, type Block } from "@/content";
 import { Tag, FormatDate, KindTag } from "@/components/primitives";
+import { CodeBlock } from "@/components/CodeBlock";
+import { Figure } from "@/components/figures";
+import { WritingTitle } from "@/components/WritingTitle";
 
 export async function generateStaticParams() {
   const { writing } = await import("@/content/writing");
@@ -42,19 +45,21 @@ export default async function WritingPage({ params }: Props) {
   return (
     <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
       <header className="mb-10 border-b border-border pb-8">
-        <div className="flex items-center gap-3">
+        <div className="rise flex items-center gap-3">
           <KindTag type="writing" />
           <FormatDate date={w.date} />
           <span className="font-mono text-[10px] text-subtle">{w.readingTime} min read</span>
         </div>
-        <h1 className="mt-4 font-serif text-5xl leading-[1.05]">{w.title}</h1>
-        <p className="mt-4 text-lg text-muted-foreground">{w.summary}</p>
-        <div className="mt-4 flex flex-wrap gap-1.5">
+        <WritingTitle slug={w.slug}>
+          <h1 className="mt-4 w-fit font-serif text-5xl leading-[1.05]">{w.title}</h1>
+        </WritingTitle>
+        <p className="rise mt-4 text-lg text-muted-foreground [--step:1]">{w.summary}</p>
+        <div className="rise mt-4 flex flex-wrap gap-1.5 [--step:2]">
           {w.tags.map((t) => <Tag key={t} name={t} />)}
         </div>
       </header>
 
-      <div className="prose-rd">
+      <div className="prose-rd rise [--step:3]">
         {w.body.map((b, i) => <Render key={i} block={b} />)}
       </div>
 
@@ -141,10 +146,15 @@ function Panel({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
+/** Turns `backticked` runs into code. */
+function InlineCode({ text }: { text: string }) {
+  return text.split("`").map((part, i) => (i % 2 ? <code key={i}>{part}</code> : part));
+}
+
 function Render({ block }: { block: Block }) {
   switch (block.kind) {
     case "p":
-      return <p>{block.text}</p>;
+      return <p><InlineCode text={block.text} /></p>;
     case "h2":
       return <h2>{block.text}</h2>;
     case "h3":
@@ -157,13 +167,11 @@ function Render({ block }: { block: Block }) {
         </blockquote>
       );
     case "code":
-      return (
-        <pre>
-          <code>{block.text}</code>
-        </pre>
-      );
+      return <CodeBlock text={block.text} lang={block.lang} />;
+    case "figure":
+      return <Figure name={block.name} caption={block.caption} />;
     case "list":
-      return <ul>{block.items.map((i) => <li key={i}>{i}</li>)}</ul>;
+      return <ul>{block.items.map((i) => <li key={i}><InlineCode text={i} /></li>)}</ul>;
     case "callout":
       return <div className={`callout callout-${block.tone ?? "note"}`}>{block.text}</div>;
   }

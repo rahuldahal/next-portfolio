@@ -35,7 +35,11 @@ export type Block =
   | { kind: "quote"; text: string; cite?: string }
   | { kind: "code"; lang?: string; text: string }
   | { kind: "list"; items: string[] }
-  | { kind: "callout"; tone?: "note" | "warn"; text: string };
+  | { kind: "callout"; tone?: "note" | "warn"; text: string }
+  | { kind: "figure"; name: FigureName; caption: string };
+
+// Interactive figures live in src/components/figures.
+export type FigureName = "nepal-day" | "two-editors" | "leave-ledger" | "adam7";
 
 export interface Package {
   slug: string;

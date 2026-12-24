@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { allTags, writing, packages, notes } from "@/content";
 import { SectionHeader, FormatDate } from "@/components/primitives";
+import { RowBrace } from "@/components/RowBrace";
+import { WritingTitle } from "@/components/WritingTitle";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -37,10 +39,11 @@ export default async function TagPage({ params }: Props) {
           <div className="mb-4 font-mono text-[11px] uppercase tracking-widest text-subtle">Writing</div>
           <ul className="divide-y divide-border">
             {taggedWriting.map((w) => (
-              <li key={w.slug} className="py-4 first:pt-0">
-                <Link href={`/writing/${w.slug}`} className="group block">
+              <li key={w.slug}>
+                <Link href={`/writing/${w.slug}`} className="group relative block py-4">
+                  <RowBrace />
                   <div className="flex items-baseline justify-between">
-                    <h3 className="font-serif text-xl group-hover:text-accent">{w.title}</h3>
+                    <WritingTitle slug={w.slug}><h3 className="font-serif text-xl group-hover:text-accent">{w.title}</h3></WritingTitle>
                     <FormatDate date={w.date} />
                   </div>
                   <p className="mt-1 text-sm text-muted-foreground">{w.summary}</p>

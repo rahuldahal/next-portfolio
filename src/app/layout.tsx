@@ -2,16 +2,19 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { Haptics } from "@/components/Haptics";
 import { ThemeProvider } from "@/lib/theme-context";
+
+const TITLE = "Rahul Dahal · Co-Founder and CTO @ Yukta Applications Pvt. Ltd.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rahuldahal.com.np"),
   title: {
-    default: "Rahul Dahal · Principal Software Engineer",
+    default: TITLE,
     template: "%s · Rahul Dahal",
   },
   description:
-    "Rahul Dahal is a Principal Software Engineer at Yukta Applications in Kathmandu. He writes about backend architecture, scalability, and DevOps.",
+    "Rahul Dahal is co-founder and CTO of Yukta Applications, the company behind YEDU and YAFE. He writes about backend architecture, scalability, and DevOps.",
   authors: [{ name: "Rahul Dahal" }],
   icons: {
     icon: [
@@ -24,13 +27,13 @@ export const metadata: Metadata = {
   openGraph: {
     siteName: "Rahul Dahal",
     type: "website",
-    title: "Rahul Dahal · Principal Software Engineer",
+    title: TITLE,
     description:
       "Writing, notes, and tools from a software engineer working on JavaScript, scalability, and DevOps.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rahul Dahal · Principal Software Engineer",
+    title: TITLE,
     description:
       "Writing, notes, and tools from a software engineer working on JavaScript, scalability, and DevOps.",
   },
@@ -64,6 +67,7 @@ export default function RootLayout({
             {children}
           </main>
           <SiteFooter />
+          <Haptics />
         </ThemeProvider>
       </body>
     </html>

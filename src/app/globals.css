@@ -44,6 +44,7 @@
 }
 
 :root {
+  color-scheme: dark;
   --radius: 0.5rem;
 
   --background: #111214;
@@ -61,6 +62,7 @@
 }
 
 .light {
+  color-scheme: light;
   --background: oklch(0.985 0.003 260);
   --foreground: oklch(0.20 0.01 260);
   --surface: oklch(0.97 0.004 260);
@@ -91,6 +93,11 @@
     color: var(--color-foreground);
     font-size: 15px;
     line-height: 1.6;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 
   ::selection {
@@ -155,6 +162,176 @@
   }
 }
 
+/* Touch: every press gets an answer, so the browser's grey flash can go. */
+a, button, label, [role="option"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button { cursor: pointer; }
+
+/* Braces mark what's in scope: the current page, or the row under your pointer. */
+.nav-brace {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  font-family: var(--font-mono);
+  color: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms;
+}
+.nav-brace-start { transform: translate(var(--brace-start), -52%); }
+.nav-brace-end { transform: translate(calc(var(--brace-end) - 100%), -52%); }
+.nav-links[data-braces] .nav-brace { opacity: 1; }
+/* The links sit closer together here, so the braces step out of the way. */
+@media (width < 360px) {
+  .nav-brace-start { margin-left: -2px; }
+  .nav-brace-end { margin-left: 2px; }
+}
+
+.row-brace {
+  clip-path: inset(50% -2px);
+  opacity: 0;
+  transition: clip-path 200ms cubic-bezier(0.23, 1, 0.32, 1), opacity 120ms;
+}
+.row-arrow { transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), color 200ms; }
+.group:is(:focus-visible, :active) > .row-brace {
+  clip-path: inset(-2px);
+  opacity: 1;
+}
+/* Touch browsers leave :hover stuck on the last thing tapped. */
+@media (hover: hover) {
+  .group:hover > .row-brace {
+    clip-path: inset(-2px);
+    opacity: 1;
+  }
+  .group:hover .row-arrow { transform: translateX(4px); }
+}
+
+/* Sun to moon: the rays fold in, the disc grows, and a shadow slides across it. */
+.theme-icon-disc, .theme-icon-shadow, .theme-icon-rays { transform-origin: 12px 12px; }
+.theme-icon-disc { transform: scale(0.5); }
+.theme-icon-shadow { transform: translate(12px, -12px); }
+.light .theme-icon-disc { transform: none; }
+.light .theme-icon-shadow { transform: translate(4.5px, -3.5px); }
+.light .theme-icon-rays { opacity: 0; transform: rotate(45deg) scale(0.6); }
+
+.copy-icon-done,
+.copy-button[data-state="copied"] .copy-icon {
+  opacity: 0;
+  filter: blur(2px);
+  transform: scale(0.9);
+}
+.copy-button[data-state="copied"] .copy-icon-done {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+/* The logo's brace traces reading progress. The dash is parked out of sight
+   until a scroll timeline drives it, so short pages show the plain logo. */
+.logo-progress {
+  stroke: #e58a1f;
+  stroke-dasharray: 1 1.2;
+  stroke-dashoffset: 1.04;
+}
+.logo-monogram { stroke-dasharray: 1; }
+
+.theme-toggle:has(:focus-visible) { outline: 2px solid var(--accent); }
+
+/* Portrait: the canvas stands in for the image only while it's decoding. */
+.portrait { touch-action: pan-y; }
+.portrait canvas { opacity: 0; }
+.portrait[data-decoding] canvas { opacity: 1; }
+.portrait[data-decoding] img { opacity: 0; }
+.portrait-caption { opacity: 0; transition: opacity 300ms 200ms; }
+.portrait[data-decoding] .portrait-caption { opacity: 1; transition: none; }
+
+/* Opened from the keyboard, so it appears at once. */
+.command-menu {
+  width: min(36rem, calc(100vw - 2rem));
+  margin: 12vh auto auto;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--foreground);
+}
+.command-menu::backdrop { background: rgb(0 0 0 / 0.55); }
+
+/* Navigation: a title you click travels to the top of its article. */
+.site-header { view-transition-name: site-header; }
+::view-transition-group(site-header) { animation: none; z-index: 10; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+::view-transition-group(.title) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+::view-transition-old(.title),
+::view-transition-new(.title) {
+  width: auto;
+  height: 100%;
+  object-fit: none;
+  object-position: left top;
+}
+::view-transition-old(.title) { animation-duration: 80ms; }
+::view-transition-new(.title) { animation-duration: 160ms; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
+
+/* Theme: the new palette opens out from the switch. */
+.theme-reveal .site-header { view-transition-name: none; }
+.theme-reveal::view-transition-old(root) { animation: none; }
+.theme-reveal::view-transition-new(root) {
+  animation: theme-reveal 460ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--reveal-x) var(--reveal-y)); }
+  to { clip-path: circle(150vmax at var(--reveal-x) var(--reveal-y)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation-delay: calc(var(--step, 0) * 60ms); }
+
+  @media (hover: hover) { .group:hover .logo-monogram { animation: draw 700ms cubic-bezier(0.5, 0, 0.2, 1); } }
+  @keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  .theme-icon-disc,
+  .theme-icon-shadow,
+  .theme-icon-rays {
+    transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1), opacity 150ms;
+  }
+  .nav-links[data-braces="slide"] .nav-brace {
+    transition: opacity 150ms, transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .copy-icon { transition: opacity 150ms, filter 150ms, transform 150ms; }
+  .rolling-column { transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1); }
+
+  @supports (animation-timeline: scroll()) {
+    .logo-progress {
+      animation: trace linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes trace { to { stroke-dashoffset: 0; } }
+
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+  .nav-brace, .row-brace, .row-arrow, .portrait-caption { transition: none; }
+}
+
 /* Article prose */
 .prose-rd {
   font-size: 17px;
@@ -211,11 +388,14 @@
   font-style: normal;
   color: var(--muted-foreground);
 }
-.prose-rd pre {
+.prose-rd .code-block,
+.figure {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 1em 1.2em;
+}
+.prose-rd pre {
+  padding: 0.6em 1.2em 1em;
   overflow-x: auto;
   font-size: 13px;
   line-height: 1.6;
@@ -252,3 +432,59 @@
   transition: color 200ms;
 }
 .panel-row:hover { color: var(--foreground); }
+
+/* Interactive figures inside articles */
+.prose-rd .figure { margin-block: 2em; }
+.figure-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--subtle);
+}
+.figure-button {
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  transition: border-color 200ms, color 200ms, transform 120ms;
+}
+.figure-button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.figure-button:active:not(:disabled) { transform: scale(0.97); }
+.figure-button:disabled { opacity: 0.5; cursor: default; }
+
+.scrub {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.scrub::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--track, var(--border-strong));
+}
+.scrub::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--track, var(--border-strong));
+}
+.scrub::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--foreground);
+}
+.scrub::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--foreground);
+}
